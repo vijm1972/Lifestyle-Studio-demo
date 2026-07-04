@@ -53,7 +53,11 @@
       --radius: 28px;
     }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .container { 
+      max-width: 1280px; 
+      margin: 0 auto; 
+      padding: 0 30px; 
+    }
 
     /* header */
     header {
@@ -105,15 +109,17 @@
 
     /* hero premium */
     .hero {
-      padding: 30px 0 60px;
+      padding: 40px 0 60px;
     }
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1.1fr;
-      gap: 30px;
+      gap: 40px;
       align-items: center;
     }
-    .hero-text { padding-right: 10px; }
+    .hero-text { 
+      padding-right: 20px;
+    }
     .hero-text h1 {
       font-size: clamp(2.6rem, 6vw, 4.5rem);
       font-weight: 600;
@@ -149,8 +155,6 @@
     .btn-primary:hover { background: #2d5748; transform: translateY(-4px); box-shadow: 0 16px 30px rgba(30,61,52,0.25); }
     .btn-outline { background: transparent; border: 1.5px solid #1e3d34; color: #1e3d34; }
     .btn-outline:hover { background: #1e3d34; color: white; transform: translateY(-4px); }
-    .btn-gold { background: var(--gold); color: #1e1e1a; }
-    .btn-gold:hover { background: #b8976a; transform: translateY(-4px); }
 
     .hero-collage {
       display: grid;
@@ -248,7 +252,7 @@
 
     /* pricing */
     .pricing-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;
     }
     .pricing-card {
       background: white; border-radius: 40px; padding: 30px 20px;
@@ -281,13 +285,13 @@
       gap: 16px;
     }
     .gallery-masonry img {
-      width: 100%; height: 200px; object-fit: cover;
+      width: 100%; height: 220px; object-fit: cover;
       border-radius: 24px;
       transition: 0.3s;
       box-shadow: var(--shadow);
     }
     .gallery-masonry img:hover { transform: scale(1.03); }
-    .gallery-masonry :nth-child(1) { height: 260px; }
+    .gallery-masonry :nth-child(1) { height: 280px; }
     .gallery-masonry :nth-child(4) { height: 280px; }
 
     /* testimonial */
@@ -330,7 +334,8 @@
       .contact-wrap { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 700px) {
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
       .header-inner { flex-direction: column; gap: 10px; }
       nav { gap: 0.6rem; justify-content: center; }
       .hero-collage { grid-template-columns: 1fr; }
@@ -338,13 +343,23 @@
       .collage-side { flex-direction: row; flex-wrap: wrap; }
       .collage-side img { flex: 1; min-width: 120px; }
       .gallery-masonry { grid-template-columns: 1fr 1fr; }
-      .gallery-masonry img { height: 160px; }
+      .gallery-masonry img { height: 170px; }
+      .gallery-masonry :nth-child(1) { height: 200px; }
+      .gallery-masonry :nth-child(4) { height: 200px; }
       .footer-grid { grid-template-columns: 1fr; }
       .float-wa, .float-call { width: 50px; height: 50px; font-size: 24px; }
       .float-call { bottom: 88px; }
     }
-    @media (max-width: 450px) {
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
       .hero-text h1 { font-size: 2rem; }
+      .hero { padding: 20px 0 40px; }
+      section { padding: 40px 0; }
+      .gallery-masonry { grid-template-columns: 1fr; }
+      .gallery-masonry img { height: 200px; }
+      .gallery-masonry :nth-child(1) { height: 220px; }
+      .gallery-masonry :nth-child(4) { height: 220px; }
+      .btn { padding: 12px 24px; font-size: 0.9rem; }
     }
 
     /* animations */
@@ -359,6 +374,7 @@
       box-shadow: var(--shadow); z-index: 999;
       opacity: 0; transition: 0.3s;
       border: none;
+      cursor: pointer;
     }
     .back-top.show { opacity: 1; }
   </style>
@@ -498,12 +514,12 @@
   <section id="gallery" class="container fade-up">
     <h2 class="section-title">Gallery</h2>
     <div class="gallery-masonry">
-      <img src="https://images.pexels.com/photos/949670/pexels-photo-949670.jpeg?auto=compress&cs=tinysrgb&w=600" alt="studio" loading="lazy">
-      <img src="https://images.pexels.com/photos/2604472/pexels-photo-2604472.jpeg?auto=compress&cs=tinysrgb&w=600" alt="yoga" loading="lazy">
-      <img src="https://images.pexels.com/photos/8436551/pexels-photo-8436551.jpeg?auto=compress&cs=tinysrgb&w=600" alt="pose" loading="lazy">
-      <img src="https://images.pexels.com/photos/3823039/pexels-photo-3823039.jpeg?auto=compress&cs=tinysrgb&w=600" alt="meditation" loading="lazy">
-      <img src="https://images.pexels.com/photos/3961312/pexels-photo-3961312.jpeg?auto=compress&cs=tinysrgb&w=600" alt="stretch" loading="lazy">
-      <img src="https://images.pexels.com/photos/6576660/pexels-photo-6576660.jpeg?auto=compress&cs=tinysrgb&w=600" alt="class" loading="lazy">
+      <img src="https://images.pexels.com/photos/2604472/pexels-photo-2604472.jpeg?auto=compress&cs=tinysrgb&w=600" alt="yoga pose" loading="lazy">
+      <img src="https://images.pexels.com/photos/8436551/pexels-photo-8436551.jpeg?auto=compress&cs=tinysrgb&w=600" alt="meditation" loading="lazy">
+      <img src="https://images.pexels.com/photos/3823021/pexels-photo-3823021.jpeg?auto=compress&cs=tinysrgb&w=600" alt="stretching" loading="lazy">
+      <img src="https://images.pexels.com/photos/3823039/pexels-photo-3823039.jpeg?auto=compress&cs=tinysrgb&w=600" alt="yoga class" loading="lazy">
+      <img src="https://images.pexels.com/photos/3757958/pexels-photo-3757958.jpeg?auto=compress&cs=tinysrgb&w=600" alt="group yoga" loading="lazy">
+      <img src="https://images.pexels.com/photos/8436532/pexels-photo-8436532.jpeg?auto=compress&cs=tinysrgb&w=600" alt="meditation pose" loading="lazy">
     </div>
   </section>
 
