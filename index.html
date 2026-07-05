@@ -2,14 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>LIFESTYLE STUDIO · Premium Yoga</title>
   <meta name="description" content="Find your balance at LIFESTYLE STUDIO. Premium yoga, meditation & wellness in Bhandup West. Free trial, all ages.">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* ── reset & base ── */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html, body { 
+      scroll-behavior: smooth; 
+      overflow-x: hidden; /* Prevents horizontal spilling on mobile devices */
+      width: 100%;
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: #fcfaf7;
@@ -33,7 +37,8 @@
     .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 30px;
+      padding: 0 24px; /* Default uniform safe space */
+      width: 100%;
     }
 
     /* ── header ── */
@@ -45,14 +50,14 @@
       -webkit-backdrop-filter: blur(14px);
       background: rgba(255, 252, 248, 0.85);
       border-bottom: 1px solid rgba(183, 201, 178, 0.25);
+      width: 100%;
     }
     .header-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
-      flex-wrap: wrap;
-      gap: 10px;
+      padding: 14px 24px;
+      gap: 16px;
     }
     .logo {
       display: flex;
@@ -235,34 +240,34 @@
     .float-wa,
     .float-call {
       position: fixed;
-      right: 28px;
+      right: 24px;
       z-index: 999;
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 26px;
       color: #fff;
       transition: 0.2s;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
     }
     .float-wa {
-      bottom: 28px;
+      bottom: 24px;
       background: #25d366;
     }
     .float-call {
-      bottom: 100px;
+      bottom: 92px;
       background: #1e3d34;
     }
     .float-wa:hover,
     .float-call:hover { transform: scale(1.08); }
 
     /* ── sections ── */
-    section { padding: 70px 0; }
+    section { padding: 60px 0; width: 100%; }
     .section-title {
-      font-size: 2.6rem;
+      font-size: 2.4rem;
       font-weight: 600;
       letter-spacing: -0.5px;
       color: #15231e;
@@ -280,7 +285,7 @@
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 28px;
+      gap: 24px;
     }
     .glass-card {
       background: var(--glass);
@@ -288,7 +293,7 @@
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 240, 0.5);
       border-radius: var(--radius);
-      padding: 28px 16px;
+      padding: 24px 16px;
       box-shadow: var(--shadow);
       text-align: center;
       transition: 0.25s;
@@ -308,12 +313,12 @@
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 24px;
+      gap: 20px;
     }
     .pricing-card {
       background: #fff;
       border-radius: 40px;
-      padding: 28px 16px;
+      padding: 24px 16px;
       text-align: center;
       box-shadow: var(--shadow);
       border: 1px solid #edf0eb;
@@ -324,7 +329,7 @@
       border-color: var(--gold);
     }
     .pricing-card .price {
-      font-size: 2.4rem;
+      font-size: 2.2rem;
       font-weight: 700;
       color: #1e3d34;
     }
@@ -338,7 +343,7 @@
     .trainer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 28px;
+      gap: 24px;
       margin-top: 20px;
     }
     .trainer-card {
@@ -431,6 +436,7 @@
       background: #e6ede3;
       padding: 44px 0 20px;
       border-radius: 40px 40px 0 0;
+      width: 100%;
     }
     .footer-grid {
       display: grid;
@@ -456,8 +462,8 @@
     /* ── back to top ── */
     .back-top {
       position: fixed;
-      bottom: 170px;
-      right: 28px;
+      bottom: 160px;
+      right: 24px;
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -473,7 +479,7 @@
     }
     .back-top.show { opacity: 1; }
 
-    /* ── responsive ── */
+    /* ── responsive breakpoints ── */
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; }
       .hero-text { padding-right: 0; }
@@ -481,13 +487,14 @@
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
-      .container { padding: 0 20px; }
-      .header-inner { flex-direction: column; align-items: stretch; }
+      .container { padding: 0 20px !important; } /* Strict padding enforcement */
+      .header-inner { flex-direction: column; align-items: center; text-align: center; padding: 14px 20px; }
       nav {
         justify-content: center;
-        gap: 0.5rem;
+        gap: 0.6rem;
+        margin-top: 10px;
       }
-      nav a { font-size: 0.85rem; }
+      nav a { font-size: 0.9rem; padding: 4px 6px; }
       .hero-collage { grid-template-columns: 1fr; }
       .collage-main { grid-row: auto; }
       .collage-side { flex-direction: row; flex-wrap: wrap; }
@@ -495,22 +502,23 @@
       .gallery-grid { grid-template-columns: 1fr 1fr; }
       .gallery-grid img { height: 170px; }
       .gallery-grid .tall { height: 200px; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .float-wa,
-      .float-call { width: 50px; height: 50px; font-size: 24px; }
-      .float-call { bottom: 88px; }
-      .hero-stats .stat { font-size: 1.6rem; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-stats { justify-content: center; gap: 24px; }
+      .hero-btns { justify-content: center; }
     }
     @media (max-width: 480px) {
-      .container { padding: 0 16px; }
-      .hero-text h1 { font-size: 2rem; }
-      .hero { padding: 20px 0 30px; }
+      .container { padding: 0 16px !important; }
+      .hero-text h1 { font-size: 2.1rem; text-align: center; }
+      .hero-text .rating { justify-content: center; }
+      .hero-text p { text-align: center; margin: 16px auto; }
+      .hero { padding-top: 24px; padding-bottom: 30px; }
       section { padding: 40px 0; }
       .gallery-grid { grid-template-columns: 1fr; }
       .gallery-grid img { height: 200px; }
       .gallery-grid .tall { height: 220px; }
-      .btn { padding: 12px 22px; font-size: 0.9rem; }
-      .section-title { font-size: 2rem; }
+      .btn { padding: 12px 24px; font-size: 0.95rem; width: 100%; justify-content: center; }
+      .section-title { font-size: 1.9rem; text-align: center; }
+      .section-sub { text-align: center; margin-bottom: 24px; }
     }
 
     /* ── animations ── */
@@ -626,7 +634,7 @@
       <div class="glass-card"><i class="fas fa-child"></i><h4>Beginner</h4></div>
     </div>
     <div style="margin-top: 44px;">
-      <h3 style="font-weight: 500; font-size: 1.4rem; margin-bottom: 16px;">Meet Our Trainers</h3>
+      <h3 style="font-weight: 500; font-size: 1.4rem; margin-bottom: 16px; text-align: center;">Meet Our Trainers</h3>
       <div class="trainer-grid">
         <div class="trainer-card">
           <img src="https://images.pexels.com/photos/4158290/pexels-photo-4158290.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Anita Sharma" loading="lazy">
@@ -651,7 +659,7 @@
   <section id="benefits" style="background: #f5f8f4;">
     <div class="container fade-up">
       <h2 class="section-title">Benefits <span class="gold">&amp; Pricing</span></h2>
-      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;">
         <div>
           <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
             <div><i class="fas fa-bolt" style="color:var(--gold);"></i> Flexibility</div>
